@@ -1,7 +1,8 @@
 > [!IMPORTANT]
 > Kotatsu-Undo is a community fork of Kotatsu. The original Kotatsu project has been shut down and is no
 > longer supported by its upstream maintainers. This fork continues the app with a curated, restricted
-> list of manga sources.
+> list of manga sources. For background on the Android sideloading changes affecting app distribution,
+> see F-Droid’s [article on sideloading](https://f-droid.org/2025/10/28/sideloading.html).
 
 ---
 
