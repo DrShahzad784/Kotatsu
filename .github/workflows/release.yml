@@ -70,7 +70,8 @@ jobs:
       - name: Build release APKs
         run: |
           ./gradlew assembleRelease --no-daemon --max-workers=2 --console=plain --stacktrace \
-            -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8"
+            -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" \
+            -Pkotlin.daemon.jvmargs="-Xmx1536m -XX:MaxMetaspaceSize=384m"
 
       - name: Prepare release assets
         run: |
