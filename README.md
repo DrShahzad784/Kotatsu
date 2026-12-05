@@ -57,14 +57,19 @@ Sources that are not on the list are intentionally hidden and cannot be used by 
 
 Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the guidelines.
 
+### Building and releasing
+
+See [docs/RELEASING.md](docs/RELEASING.md) for the signing setup and the tag-driven
+GitHub Actions release process.
+
 ### Certificate fingerprints
 
 ```plaintext
-2C:19:C7:E8:07:61:2B:8E:94:51:1B:FD:72:67:07:64:5D:C2:58:AE
+7E:35:49:F2:A1:8D:F2:1D:8F:54:EF:B4:B5:BD:BE:28:CC:A1:4E:9C
 ```
 
 ```plaintext
-67:E1:51:00:BB:80:93:01:78:3E:DC:B6:34:8F:A3:BB:F8:30:34:D9:1E:62:86:8A:91:05:3D:BD:70:DB:3F:18
+47:F1:67:4A:52:15:65:EB:D0:92:71:19:2C:BB:7A:26:87:8E:75:6F:78:60:D4:D3:3A:13:DC:45:E0:4A:BC:75
 ```
 
 ### License

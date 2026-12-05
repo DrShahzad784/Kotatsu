@@ -12,6 +12,29 @@ plugins {
 	// id 'dev.reformator.stacktracedecoroutinator'
 }
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+	keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def releaseStoreFile = System.getenv('RELEASE_STORE_FILE') ?: keystoreProperties.getProperty('storeFile')
+def releaseStorePassword = System.getenv('RELEASE_STORE_PASSWORD') ?: keystoreProperties.getProperty('storePassword')
+def releaseKeyAlias = System.getenv('RELEASE_KEY_ALIAS') ?: keystoreProperties.getProperty('keyAlias')
+def releaseKeyPassword = System.getenv('RELEASE_KEY_PASSWORD') ?: keystoreProperties.getProperty('keyPassword')
+def hasReleaseSigning = releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+def isSignedBuildTask = gradle.startParameter.taskNames.any {
+	it.toLowerCase(Locale.ROOT).contains('release') || it.toLowerCase(Locale.ROOT).contains('nightly')
+}
+
+if (isSignedBuildTask && !hasReleaseSigning) {
+	throw new GradleException(
+		'Release signing is not configured. Add keystore.properties at the repository root or set ' +
+			'RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS and RELEASE_KEY_PASSWORD. ' +
+			'See docs/RELEASING.md.'
+	)
+}
+
 android {
 	compileSdk = 36
 	buildToolsVersion = '35.0.0'
@@ -21,8 +44,8 @@ android {
 		applicationId 'org.koitharu.kotatsu'
 		minSdk = 23
 		targetSdk = 36
-		versionCode = 1033
-		versionName = '9.4.2'
+		versionCode = 1034
+		versionName = '9.4.3'
 		generatedDensities = []
 		testInstrumentationRunner 'org.koitharu.kotatsu.HiltTestRunner'
 		ksp {
@@ -39,13 +62,23 @@ android {
 		}
 		resValue 'string', 'tg_backup_bot_token', localProperties.getProperty('tg_backup_bot_token', '')
 	}
+	signingConfigs {
+		release {
+			if (hasReleaseSigning) {
+				storeFile rootProject.file(releaseStoreFile)
+				storePassword releaseStorePassword
+				keyAlias releaseKeyAlias
+				keyPassword releaseKeyPassword
+			}
+		}
+	}
 	buildTypes {
 		debug {
 			applicationIdSuffix = '.debug'
 		}
 		release {
 			applicationIdSuffix = '.fork'
-			signingConfig signingConfigs.debug
+			signingConfig signingConfigs.release
 			minifyEnabled true
 			shrinkResources true
 			crunchPngs true
@@ -142,16 +175,10 @@ android {
 	}
 }
 dependencies {
-	// Parsers come from the locally published kotatsu-parsers-redo artifact so that local
-	// parser changes (e.g. the MangaBall fixes) are picked up. mavenLocal() is registered
-	// in settings.gradle; publish it from the parser checkout with:
-	//   ./gradlew publishToMavenLocal
-	// To use the JitPack build instead, replace with:
-	//   implementation("com.github.clquwu:kotatsu-parsers-redo:${libs.versions.parsers.get()}") {
-	//       exclude group: 'org.json', module: 'json'
-	//   }
+	// Parsers come from the public JitPack build so that a clean checkout and the
+	// GitHub Actions release build resolve the same artifact without mavenLocal().
 	//NoUseTomlInstead
-	implementation("org.koitharu:kotatsu-parsers:1.0") {
+	implementation("com.github.clquwu:kotatsu-parsers-redo:${libs.versions.parsers.get()}") {
 		exclude group: 'org.json', module: 'json'
 		// The parsers POM targets plain JVM and pulls okhttp-jvm; on Android the app
 		// resolves com.squareup.okhttp3:okhttp to okhttp-android, which already
