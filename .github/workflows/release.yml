@@ -99,7 +99,9 @@ jobs:
         run: |
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
-          title="Kotatsu-Undo ${tag#v}"
+          version="${tag#v}"
+          version="${version%-fork}"
+          title="Kotatsu-Undo ${version}"
           notes="docs/release-notes/${tag}.md"
           if gh release view "$tag" > /dev/null 2>&1; then
             gh release upload "$tag" release-assets/* --clobber
