@@ -153,6 +153,10 @@ dependencies {
 	//NoUseTomlInstead
 	implementation("org.koitharu:kotatsu-parsers:1.0") {
 		exclude group: 'org.json', module: 'json'
+		// The parsers POM targets plain JVM and pulls okhttp-jvm; on Android the app
+		// resolves com.squareup.okhttp3:okhttp to okhttp-android, which already
+		// contains those classes.
+		exclude group: 'com.squareup.okhttp3', module: 'okhttp-jvm'
 	}
 
 	coreLibraryDesugaring libs.desugar.jdk.libs

@@ -43,7 +43,7 @@ fun MangaSource(name: String?): MangaSource {
 		return ExternalMangaSource(packageName = parts.first, authority = parts.second)
 	}
 	MangaParserSource.entries.forEach {
-		if (it.name == name) return it
+		if (it.name == name && AllowedSources.isAllowed(it)) return it
 	}
 	return UnknownMangaSource
 }

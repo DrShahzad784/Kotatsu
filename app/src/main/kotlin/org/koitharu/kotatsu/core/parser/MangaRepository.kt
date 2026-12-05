@@ -5,6 +5,7 @@ import androidx.annotation.AnyThread
 import androidx.collection.ArrayMap
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.koitharu.kotatsu.core.cache.MemoryContentCache
+import org.koitharu.kotatsu.core.model.AllowedSources
 import org.koitharu.kotatsu.core.model.LocalMangaSource
 import org.koitharu.kotatsu.core.model.MangaSourceInfo
 import org.koitharu.kotatsu.core.model.TestMangaSource
@@ -85,11 +86,15 @@ interface MangaRepository {
 		}
 
 		private fun createRepository(source: MangaSource): MangaRepository? = when (source) {
-			is MangaParserSource -> ParserMangaRepository(
-				parser = loaderContext.newParserInstance(source),
-				cache = contentCache,
-				mirrorSwitcher = mirrorSwitcher,
-			)
+			is MangaParserSource -> if (AllowedSources.isAllowed(source)) {
+				ParserMangaRepository(
+					parser = loaderContext.newParserInstance(source),
+					cache = contentCache,
+					mirrorSwitcher = mirrorSwitcher,
+				)
+			} else {
+				null
+			}
 
 			TestMangaSource -> TestMangaRepository(
 				loaderContext = loaderContext,
