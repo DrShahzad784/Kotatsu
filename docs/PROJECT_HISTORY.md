@@ -1,0 +1,308 @@
+# Project history and handoff notes
+
+This file is the long-term memory for the Kotatsu-Undo fork. Read it before making
+release, signing, or source-list changes. Update it at the end of any session that
+changes the build, signing, release process, or source policy.
+
+**Last updated:** 2026-12-05
+
+## Repository identity
+
+| Item | Value |
+|---|---|
+| Project | Kotatsu-Undo (community fork of Kotatsu) |
+| Repository | <https://github.com/DrShahzad784/Kotatsu> |
+| Default working branch | `devel` |
+| Release package | `org.koitharu.kotatsu.fork` |
+| Debug package | `org.koitharu.kotatsu.debug` |
+| Nightly package | `org.koitharu.kotatsu.nightly` |
+| Current version | `9.4.3` (`versionCode 1034`) |
+| Min / target SDK | 23 / 36 |
+| Latest release | <https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.3-fork> |
+
+Kotatsu-Undo installs alongside official Kotatsu because of the `.fork` package suffix.
+Release builds are sideloaded; the app is not published on Google Play.
+
+## What this fork changes
+
+1. **Curated source list.** Only the parser keys in
+   [`AllowedSources.kt`](../app/src/main/kotlin/org/koitharu/kotatsu/core/model/AllowedSources.kt)
+   are exposed. The canonical list and the procedure for adding a source are in
+   [`docs/ALLOWED_SOURCES.md`](ALLOWED_SOURCES.md).
+2. **Parser repository is untouched.** All filtering lives in this app repository. Do not
+   modify `kotatsu-parsers-redo` for this fork.
+3. **README cleanup.** Original community/site/Discord/Telegram/Weblate links were removed.
+   The F-Droid sideloading policy link was deliberately kept for possible future F-Droid use.
+4. **Permanent release signing.** Release APKs are signed by a dedicated key held in GitHub
+   Actions secrets, not by a throwaway debug key.
+5. **Tag-driven releases.** Pushing a `v*` tag builds, signs, checksums, and publishes the
+   APKs through GitHub Actions.
+
+## Source policy snapshot
+
+- The app exposes **27 parser keys** for the **28 requested source names**.
+- Three requested sources are unavailable because the parser library has no parser for
+  them: **Manga Demon**, **Digital Comic Museum**, and **Atsumaru**.
+- Some source names map to more than one parser key (for example Asura, Hive,
+  Mangakakalot, and Read Comics). Those variants are intentional and documented in
+  [`docs/ALLOWED_SOURCES.md`](ALLOWED_SOURCES.md).
+- Adding or removing a source requires editing **both** `AllowedSources.kt` and the table
+  in `docs/ALLOWED_SOURCES.md` in the same change.
+
+Do not duplicate the full source table here. `docs/ALLOWED_SOURCES.md` is the source of
+truth, and the code list must match it.
+
+## Signing history and the 9.4.2 incident
+
+The early `9.4.2` APKs were signed with Android's local **debug keystore**. That key
+existed only on the build machine. When the operating system was reinstalled, the key was
+lost.
+
+Android refuses to install an update signed by a different certificate. The result was:
+
+```text
+App not installed as package conflicts with an existing package
+```
+
+The old and new APKs had the same package (`org.koitharu.kotatsu.fork`) and the same
+version code (`1033`), but different signing certificates:
+
+| Build | Certificate SHA-256 |
+|---|---|
+| Old debug-signed `9.4.2` | `a51eda7b8506a0b7dd00dfc4577f5cdd4feb29b77f6e446f85ddd75c3ee8e5cd` |
+| New release-signed `9.4.3` | `47f1674a521565ebd09271192cbb7a26878e756f7860d4d33a13dc45e04abc75` |
+
+A debug keystore must never be used for distributed releases again.
+
+### Permanent fix
+
+- A dedicated release keystore was generated and stored in **GitHub Actions secrets**.
+- The keystore and passwords are also kept locally outside the repository for backup.
+- Local and CI builds read signing material from `keystore.properties` or the `RELEASE_*`
+  environment variables.
+- Release builds fail if signing is not configured.
+- The `Release` workflow builds and signs tagged releases, so a developer machine and its
+  debug keystore are no longer part of the release path.
+
+**Never commit the keystore or passwords.** A public signing key would let anyone publish
+a malicious update that Android accepts as genuine.
+
+## Current signing material
+
+| Item | Value |
+|---|---|
+| Key alias | `kotatsu-undo` |
+| Key algorithm | RSA 4096-bit |
+| Validity | 10,000 days |
+| Certificate SHA-1 | `7E:35:49:F2:A1:8D:F2:1D:8F:54:EF:B4:B5:BD:BE:28:CC:A1:4E:9C` |
+| Certificate SHA-256 | `47:F1:67:4A:52:15:65:EB:D0:92:71:19:2C:BB:7A:26:87:8E:75:6F:78:60:D4:D3:3A:13:DC:45:E0:4A:BC:75` |
+
+Local backup locations (outside the repository):
+
+- `/home/shahzad/Desktop/Folder/Kotatsu/.signing/kotatsu-undo-release.jks`
+- `/home/shahzad/Desktop/Folder/Kotatsu/.signing/keystore-password.txt`
+
+Repository-side configuration:
+
+- `keystore.properties` (gitignored)
+- `keystore.properties.example` (committed template)
+
+GitHub Actions repository secrets:
+
+| Secret | Purpose |
+|---|---|
+| `RELEASE_KEYSTORE_BASE64` | Base64-encoded `.jks` file |
+| `RELEASE_STORE_PASSWORD` | Keystore password |
+| `RELEASE_KEY_ALIAS` | `kotatsu-undo` |
+| `RELEASE_KEY_PASSWORD` | Key password |
+
+GitHub secrets are write-only. Back up the local `.jks` and password file somewhere that
+survives an OS reinstall, such as a password manager or encrypted cloud storage.
+
+## Release history
+
+| Release/tag | Date | Signing | Status | Notes |
+|---|---|---|---|---|
+| `9.4.2` | 2026-11-24 | Debug key | Pre-release, superseded | Original APKs |
+| `v9.4.2-fork` | 2026-12-05 | Debug key | Superseded | Re-release with custom sources; old app must be uninstalled once |
+| `v9.4.3-fork` | 2026-12-05 | Permanent release key | **Latest** | First CI-built, permanently signed release; version code `1034` |
+
+`v9.4.3-fork` contains five APKs plus `SHA256SUMS.txt`:
+
+- `Kotatsu-Undo-9.4.3-fork-universal.apk` — recommended for most devices
+- `Kotatsu-Undo-9.4.3-fork-arm64-v8a.apk`
+- `Kotatsu-Undo-9.4.3-fork-armeabi-v7a.apk`
+- `Kotatsu-Undo-9.4.3-fork-x86_64.apk`
+- `Kotatsu-Undo-9.4.3-fork-x86.apk`
+
+Universal APK SHA-256:
+
+```text
+21c88664937f90d0c576757587018e075b62b6b72e5e7e07cf721d9f6946a257
+```
+
+The tag `v9.4.3-fork` points to commit `74cdaba51`, which is the code that produced the
+published APKs. Documentation-only commits may exist later on `devel`; do not move the
+tag or rebuild a published release just to include documentation.
+
+## One-time reinstall for existing 9.4.2 users
+
+Users who installed a debug-signed `9.4.2` build must do this once:
+
+1. Open the old app.
+2. Go to **Settings → Backup and restore → Create data backup**.
+3. Save the backup outside the app.
+4. Uninstall the old app.
+5. Install `Kotatsu-Undo-9.4.3-fork-universal.apk`.
+6. Go to **Settings → Backup and restore → Restore from backup**.
+
+The backup includes favorites, history, categories, bookmarks, tags, statistics, and source
+settings. It does **not** include downloaded/offline chapters; those must be downloaded again.
+
+After installing a release-signed build, future releases signed by the same key update
+normally with no uninstall.
+
+## Parser dependency
+
+Release and CI builds use the public JitPack coordinate:
+
+```text
+com.github.clquwu:kotatsu-parsers-redo:68f3fed3
+```
+
+The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency excludes:
+
+- `org.json:json` — Android provides `org.json`
+- `com.squareup.okhttp3:okhttp-jvm` — the app resolves OkHttp for Android
+
+The JitPack jar was verified to be byte-identical to the locally published
+`org.koitharu:kotatsu-parsers:1.0` artifact:
+
+```text
+7b8cae8f25000047438ff9a508336c053dba7f5b6d7d9ae7ae4dbaaa3a89227b
+```
+
+`mavenLocal()` is intentionally not part of the build anymore, so a clean checkout can
+build without a local parser publish step.
+
+When parser code changes, push the parser repository, wait for JitPack to build the new
+commit, then update `parsers` in `gradle/libs.versions.toml` to that commit hash.
+
+## Build environment and commands
+
+Known-good local environment:
+
+```text
+JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ANDROID_HOME=/home/shahzad/Android/Sdk
+Android platform 36, build-tools 36.0.0
+```
+
+Normal local release build:
+
+```bash
+./gradlew assembleRelease
+```
+
+Constrained build used on the low-memory machine:
+
+```bash
+systemd-run --user --scope -p MemoryHigh=4G -p MemoryMax=5G -p MemorySwapMax=0 \
+  nice -n 10 env JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+  ANDROID_HOME=/home/shahzad/Android/Sdk \
+  ANDROID_SDK_ROOT=/home/shahzad/Android/Sdk \
+  ./gradlew assembleRelease --console=plain --stacktrace \
+    --max-workers=1 --no-parallel --no-daemon --offline \
+    -Dorg.gradle.jvmargs="-Xmx2816m -XX:MaxMetaspaceSize=512m -XX:ReservedCodeCacheSize=128m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8" \
+    -Pkotlin.daemon.jvmargs="-Xmx1280m -XX:MaxMetaspaceSize=384m -XX:ActiveProcessorCount=2"
+```
+
+The release build fails if `keystore.properties` or the `RELEASE_*` variables are missing.
+That is intentional. `--offline` only works after the normal dependency cache is populated;
+drop it on a fresh machine or after changing dependencies.
+
+## Release process
+
+1. Update `versionCode` and `versionName` in `app/build.gradle`.
+2. Add optional notes at `docs/release-notes/vX.Y.Z-fork.md`.
+3. Update this history file and `docs/ALLOWED_SOURCES.md` if the source list changed.
+4. Commit and push `devel`.
+5. Create and push an annotated tag:
+
+   ```bash
+   git tag -a vX.Y.Z-fork -m "Kotatsu-Undo X.Y.Z"
+   git push origin vX.Y.Z-fork
+   ```
+
+6. The `Release` workflow builds all ABI APKs, signs them with the permanent key,
+   generates `SHA256SUMS.txt`, and creates or updates the GitHub release.
+7. Verify the published universal APK:
+
+   ```bash
+   BT=$ANDROID_HOME/build-tools/36.0.0
+   $BT/apksigner verify --print-certs Kotatsu-Undo-X.Y.Z-fork-universal.apk
+   $BT/aapt2 dump badging Kotatsu-Undo-X.Y.Z-fork-universal.apk | head -3
+   # Run from a directory containing all five APKs:
+   sha256sum -c SHA256SUMS.txt
+   ```
+
+## CI workflow notes
+
+`.github/workflows/release.yml` is triggered by tags matching `v*`.
+
+Two CI issues were already fixed and should not be reintroduced:
+
+- `android-actions/setup-android` defaults to installing the removed `tools` package.
+  The workflow sets `packages: platform-tools` and installs the real SDK packages
+  explicitly.
+- The unused `org.gradle.toolchains.foojay-resolver-convention` plugin was removed from
+  `settings.gradle`. It failed during clean CI settings evaluation. CI pins JDK 17.
+
+The workflow caps Gradle and Kotlin daemon heaps to stay within GitHub-hosted runner
+memory.
+
+## F-Droid notes
+
+- F-Droid re-signs applications with its own key, so the GitHub release certificate does
+  not block an F-Droid submission.
+- The parser dependency is now public through JitPack and `mavenLocal()` is gone, which
+  improves clean-checkout buildability.
+- F-Droid has not been set up or submitted yet. Do not claim F-Droid availability until it
+  is actually listed.
+
+## File map
+
+| Path | Purpose |
+|---|---|
+| `app/src/main/kotlin/org/koitharu/kotatsu/core/model/AllowedSources.kt` | Enforced source whitelist |
+| `docs/ALLOWED_SOURCES.md` | Canonical source list and add-source procedure |
+| `docs/RELEASING.md` | Signing setup and release workflow |
+| `docs/PROJECT_HISTORY.md` | This handoff/history record |
+| `docs/release-notes/` | Release bodies used by the CI workflow |
+| `.github/workflows/release.yml` | Tag-driven signed release pipeline |
+| `keystore.properties.example` | Local signing configuration template |
+| `app/build.gradle` | Version, signing config, ABI splits |
+| `gradle/libs.versions.toml` | Parser version (`parsers = "68f3fed3"`) |
+
+## Handoff checklist for future sessions
+
+- [ ] Read this file, `docs/ALLOWED_SOURCES.md`, and `docs/RELEASING.md`.
+- [ ] Do not modify the `kotatsu-parsers-redo` repository for app filtering changes.
+- [ ] Never commit `keystore.properties`, `*.jks`, `*.keystore`, or `.signing/`.
+- [ ] Bump `versionCode` for every published build; never reuse a version code.
+- [ ] Keep the source list in code and in `docs/ALLOWED_SOURCES.md` in sync.
+- [ ] Build with the permanent release key and verify the certificate.
+- [ ] Push a new `vX.Y.Z-fork` tag to publish through GitHub Actions.
+- [ ] Update the release-history table and this file after the release.
+
+## Change log of major commits
+
+| Commit | Description |
+|---|---|
+| `77e445854` | Restrict the app to the curated manga source list |
+| `299de0991` | Remove external community links from the README |
+| `0a6845100` | Keep the F-Droid sideloading policy link |
+| `7547854f3` | Add permanent release signing and tag-driven CI releases |
+| `c41bf671c` | Fix the Android SDK setup in the release workflow |
+| `74cdaba51` | Remove the unused foojay toolchain plugin; cap CI Kotlin daemon memory |
+| `b8aeae53b` | Use a clean version in generated release titles |

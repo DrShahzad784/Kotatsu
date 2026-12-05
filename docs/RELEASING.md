@@ -4,6 +4,9 @@ This project uses a dedicated release signing key. GitHub Actions builds and sig
 tagged releases with that key, so the signing key does not depend on any developer
 machine surviving an OS reinstall.
 
+For the release timeline, the 9.4.2 signing incident, and handoff notes, see
+[PROJECT_HISTORY.md](PROJECT_HISTORY.md).
+
 **Never commit the real keystore or its passwords.** A public signing key lets anyone
 publish a malicious update that Android will accept as genuine.
 

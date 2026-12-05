@@ -62,6 +62,11 @@ Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the guidel
 See [docs/RELEASING.md](docs/RELEASING.md) for the signing setup and the tag-driven
 GitHub Actions release process.
 
+### Project history
+
+See [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md) for the fork's history, signing
+incident record, release log, and handoff notes for future sessions.
+
 ### Certificate fingerprints
 
 ```plaintext
