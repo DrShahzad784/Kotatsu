@@ -1,22 +1,21 @@
 > [!IMPORTANT]
-> In light of recent challenges — including threating actions from Kakao Entertainment Corp and upcoming Google’s
-> [new sideloading policy](https://f-droid.org/ru/2025/10/28/sideloading.html) — we’ve made the difficult decision to shut down Kotatsu and end its support. We’re deeply grateful
-> to everyone who contributed and to the amazing community that grew around this project.
+> Kotatsu-Undo is a community fork of Kotatsu. The original Kotatsu project has been shut down and is no
+> longer supported by its upstream maintainers. This fork continues the app with a curated, restricted
+> list of manga sources.
 
 ---
 
 <div align="center">
 
-**[Kotatsu-Undo](https://github.com/DrShahzad784/Kotatsu-Undo) is a free and open-source manga reader for Android with built-in
-online content sources.**
+**Kotatsu-Undo is a free and open-source manga reader for Android with built-in online content sources.**
 
-![Android 6.0](https://img.shields.io/badge/android-6.0+-brightgreen) [![Sources count](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FKotatsuApp%2Fkotatsu-parsers%2Frefs%2Fheads%2Fmaster%2F.github%2Fsummary.yaml&query=total&label=manga%20sources&color=%23E9321C)](https://github.com/KotatsuApp/kotatsu-parsers) [![weblate](https://hosted.weblate.org/widgets/kotatsu/-/strings/svg-badge.svg)](https://hosted.weblate.org/engage/kotatsu/) [![Discord](https://img.shields.io/discord/898363402467045416?color=5865f2&label=discord)](https://discord.gg/NNJ5RgVBC5) [![Telegram](https://img.shields.io/badge/chat-telegram-60ACFF?)](https://t.me/+RtXEsIbm219hN2Y0) [![License](https://img.shields.io/github/license/DrShahzad784/Kotatsu-Undo)](LICENSE)
+**Android 6.0+**
+
+</div>
 
 ### Main Features
 
-<div align="left">
-
-* Online [manga catalogues](https://github.com/KotatsuApp/kotatsu-parsers) (with 1200+ manga sources)
+* A curated set of [allowed manga sources](docs/ALLOWED_SOURCES.md)
 * Search manga by name, genres and more filters
 * Favorites organized by user-defined categories
 * Reading history, bookmarks and incognito mode support
@@ -29,7 +28,11 @@ online content sources.**
 * Automatically sync app data with other devices on the same account
 * Support for older devices running Android 6.0+
 
-</div>
+### Sources
+
+This build exposes only the sources listed in
+[docs/ALLOWED_SOURCES.md](docs/ALLOWED_SOURCES.md). That document also explains how to add a new source.
+Sources that are not on the list are intentionally hidden and cannot be used by the app.
 
 ### In-App Screenshots
 
@@ -49,37 +52,9 @@ online content sources.**
     <img src="./metadata/en-US/images/tenInchScreenshots/2.png" alt="Tablet view" width="400"/>
 </div>
 
-### Localization
-
-<a href="https://hosted.weblate.org/engage/kotatsu/">
-<img src="https://hosted.weblate.org/widget/kotatsu/horizontal-auto.png" alt="Translation status" />
-</a>
-
-**[Kotatsu-Undo](https://github.com/DrShahzad784/Kotatsu-Undo) is localized in a number of different languages.**<br>
-**📌 If you would like to help improve these or add new languages,
-please head over to the [Weblate project page](https://hosted.weblate.org/engage/kotatsu/)**
-
 ### Contributing
 
-<br>
-
-<a href="https://github.com/DrShahzad784/Kotatsu-Undo">
-  <picture>
-    <source srcset="https://github-readme-stats.vercel.app/api/pin/?username=DrShahzad784&repo=Kotatsu-Undo&bg_color=0d1117&text_color=1976d2&title_color=1976d2&icon_color=0877d2&border_radius=10&description_lines_count=2&show_owner=true" media="(prefers-color-scheme: dark)">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=DrShahzad784&repo=Kotatsu-Undo&text_color=1976d2&title_color=1976d2&icon_color=0877d2&border_radius=10&description_lines_count=2&show_owner=true" alt="Kotatsu-Undo GitHub Repository">
-  </picture>
-</a>
-<a href="https://github.com/KotatsuApp/Kotatsu-parsers">
-  <picture>
-    <source srcset="https://github-readme-stats.vercel.app/api/pin/?username=KotatsuApp&repo=Kotatsu-parsers&bg_color=0d1117&text_color=1976d2&title_color=1976d2&icon_color=0877d2&border_radius=10&description_lines_count=2&show_owner=true" media="(prefers-color-scheme: dark)">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=KotatsuApp&repo=Kotatsu-parsers&text_color=1976d2&title_color=1976d2&icon_color=0877d2&border_radius=10&description_lines_count=2&show_owner=true" alt="Kotatsu-parsers GitHub Repository">
-  </picture>
-</a><br></br>
-
-</br>
-
-**📌 Pull requests are welcome, if you want:
-See [CONTRIBUTING.md](https://github.com/DrShahzad784/Kotatsu-Undo/blob/devel/CONTRIBUTING.md) for the guidelines**
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the guidelines.
 
 ### Certificate fingerprints
 
@@ -93,25 +68,15 @@ See [CONTRIBUTING.md](https://github.com/DrShahzad784/Kotatsu-Undo/blob/devel/CO
 
 ### License
 
-[![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
-
-<div align="left">
-
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
 You may copy, distribute and modify the software as long as you track changes/dates in source files. Any modifications
 to or software including (via compiler) GPL-licensed code must also be made available under the GPL along with build &
 install instructions.
 
-</div>
-
 ### DMCA disclaimer
 
-<div align="left">
-
-The developers of this application do not have any affiliation with the content available in the app and does not store
-or distribute any content. This application should be considered a web browser, all content that can be found using this
+The developers of this application do not have any affiliation with the content available in the app and do not store
+or distribute any content. This application should be considered a web browser; all content that can be found using this
 application is freely available on the Internet. All DMCA takedown requests should be sent to the owners of the website
 where the content is hosted.
-
-</div>
