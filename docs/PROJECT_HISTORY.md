@@ -162,6 +162,18 @@ settings. It does **not** include downloaded/offline chapters; those must be dow
 After installing a release-signed build, future releases signed by the same key update
 normally with no uninstall.
 
+### Why the conflict can appear twice
+
+The first conflict was between the original `9.4.2` (certificate `a51e…`) and the
+`v9.4.2-fork` re-release (certificate `f7f7…`, still debug-signed). After uninstalling the
+original and installing `v9.4.2-fork`, the installed app was still debug-signed. Updating
+that app to `9.4.3` (certificate `47f1…`) is another certificate change, so Android
+rejected it again.
+
+This is expected, not a regression. `9.4.3` is the final uninstall/install cycle. Once a
+`47f1…`-signed build is installed, all future releases share that certificate and update
+normally.
+
 ## Parser dependency
 
 Release and CI builds use the public JitPack coordinate:
