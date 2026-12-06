@@ -15,7 +15,6 @@ object AllowedSources {
 
 	private val names: Set<String> = setOf(
 		"ASURASCANS",
-		"ASURASCANSGG",
 		"COMICK_FUN",
 		"COMIX",
 		"DRAKESCANS",
@@ -23,9 +22,9 @@ object AllowedSources {
 		"HIVECOMIC",
 		"HMANGABAT",
 		"LAGOONSCANS",
+		"LUACOMIC_COM",
 		"MANGADEX",
 		"MANGAHERE",
-		"MANGAKAKALOT",
 		"MANGAKAKALOTTV",
 		"MANGAKATANA",
 		"MANGAKIO",

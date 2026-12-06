@@ -44,8 +44,8 @@ android {
 		applicationId 'org.koitharu.kotatsu'
 		minSdk = 23
 		targetSdk = 36
-		versionCode = 1034
-		versionName = '9.4.3'
+		versionCode = 1035
+		versionName = '9.4.4'
 		generatedDensities = []
 		testInstrumentationRunner 'org.koitharu.kotatsu.HiltTestRunner'
 		ksp {
@@ -145,6 +145,7 @@ android {
 			'-opt-in=coil3.annotation.ExperimentalCoilApi',
 			'-opt-in=coil3.annotation.InternalCoilApi',
 			'-opt-in=kotlinx.serialization.ExperimentalSerializationApi',
+			'-opt-in=org.koitharu.kotatsu.parsers.DirectParsersAccess',
 			'-Xjspecify-annotations=strict',
 			'-Xannotation-default-target=first-only',
 			'-Xtype-enhancement-improvements-strict-mode'
@@ -178,7 +179,7 @@ dependencies {
 	// Parsers come from the public JitPack build so that a clean checkout and the
 	// GitHub Actions release build resolve the same artifact without mavenLocal().
 	//NoUseTomlInstead
-	implementation("com.github.clquwu:kotatsu-parsers-redo:${libs.versions.parsers.get()}") {
+	implementation("com.github.DrShahzad784:kotatsu-parsers-redo:${libs.versions.parsers.get()}") {
 		exclude group: 'org.json', module: 'json'
 		// The parsers POM targets plain JVM and pulls okhttp-jvm; on Android the app
 		// resolves com.squareup.okhttp3:okhttp to okhttp-android, which already

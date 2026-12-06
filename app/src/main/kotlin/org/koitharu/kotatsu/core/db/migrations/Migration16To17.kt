@@ -22,7 +22,7 @@ class Migration16To17(context: Context) : Migration(16, 17) {
 			var sortKey = order.indexOf(name)
 			if (sortKey == -1) {
 				if (isHidden) {
-					sortKey = order.size + source.ordinal
+					sortKey = order.size + sources.indexOf(source)
 				} else {
 					continue
 				}

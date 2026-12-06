@@ -76,8 +76,8 @@ Then build:
 4. Create and push a tag:
 
    ```bash
-   git tag v9.4.3-fork
-   git push origin v9.4.3-fork
+   git tag v9.4.4-fork
+   git push origin v9.4.4-fork
    ```
 
 The **Release** workflow builds all ABI APKs, signs them with the release key,
@@ -104,5 +104,5 @@ update normally.
 F-Droid re-signs apps with its own key, so the certificate used for GitHub releases
 does not block an F-Droid submission. F-Droid does require the project to build from
 a clean checkout with publicly available dependencies. The parser dependency uses
-the public JitPack coordinate `com.github.clquwu:kotatsu-parsers-redo:68f3fed3`, and
+the public JitPack coordinate `com.github.DrShahzad784:kotatsu-parsers-redo:28d5a24f`, and
 `mavenLocal()` is no longer part of the build.
