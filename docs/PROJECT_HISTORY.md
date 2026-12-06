@@ -154,24 +154,25 @@ The tag `v9.4.3-fork` points to commit `74cdaba51`, which is the code that produ
 published APKs. Documentation-only commits may exist later on `devel`; do not move the
 tag or rebuild a published release just to include documentation.
 
-### 9.4.4 local build
+### 9.4.4 release
 
-`9.4.4` (`versionCode 1035`) was built locally on 2026-12-06 with the permanent release
-key and the same five-APK split layout. The output was copied to:
+`9.4.4` (`versionCode 1035`) was published on 2026-12-06 by the tag-driven Release
+workflow from tag `v9.4.4-fork` (commit `dfb2fb8c5`). It carries the same five-APK
+split layout and the permanent `47f1…` signature, so it updates `9.4.3` in place.
+
+Release page:
+<https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.4-fork>
+
+Published universal APK SHA-256:
 
 ```text
-/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.4-fork/
+0937e9d6cfb919404bb71c50e86c099c2a28576254891c9ecfe725ed1ec3daaa
 ```
 
-Universal APK SHA-256:
-
-```text
-ac212211fdb7cc0f10af5da1a527aa950c0a295833b0013f295c3d64ccbc4323
-```
-
-The local build is signed by the `47f1…` permanent key, so it updates `9.4.3`
-in place. To publish it, commit `devel`, tag `v9.4.4-fork`, and let the Release
-workflow rebuild and upload the APKs.
+A local pre-release build was made first; its checksums differed because CI rebuilt
+the APKs, so only the published checksums above are authoritative. The folder
+`/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.4-fork/` was refreshed with
+the exact published assets and their `SHA256SUMS.txt`.
 
 ## One-time reinstall for existing 9.4.2 users
 
@@ -338,7 +339,7 @@ memory.
 
 | Commit | Description |
 |---|---|
-| `9.4.4-fork` (local build) | Add broken-source cleanup, AsuraComic update, and Lua Comic with a repaired parser |
+| `dfb2fb8c5` | Release 9.4.4: remove broken sources, update AsuraComic, add Lua Comic with a repaired parser |
 | `77e445854` | Restrict the app to the curated manga source list |
 | `299de0991` | Remove external community links from the README |
 | `0a6845100` | Keep the F-Droid sideloading policy link |
