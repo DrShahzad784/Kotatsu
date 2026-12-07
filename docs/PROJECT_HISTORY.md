@@ -143,7 +143,8 @@ survives an OS reinstall, such as a password manager or encrypted cloud storage.
 | `v9.4.2-fork` | 2026-12-05 | Debug key | Superseded | Re-release with custom sources; old app must be uninstalled once |
 | `v9.4.3-fork` | 2026-12-05 | Permanent release key | Superseded | First CI-built, permanently signed release; version code `1034` |
 | `v9.4.4-fork` | 2026-12-06 | Permanent release key | Superseded | Adds Lua Comic, updates AsuraComic, removes broken AsuraScansGg/Mangakakalot.gg; version code `1035` |
-| `v9.4.5-fork` | 2026-12-07 | Permanent release key | **Latest** | Adds AquaManga on `aquamanga.io`; version code `1036` |
+| `v9.4.5-fork` | 2026-12-07 | Permanent release key | Superseded | Adds AquaManga on `aquamanga.io`; version code `1036` |
+| `v9.4.6-fork` | 2026-12-07 | Permanent release key | **Latest** | Adds Mist Scans on `mistscans.org`; parsers `351a59fe`; version code `1037` |
 
 `v9.4.3-fork` contains five APKs plus `SHA256SUMS.txt`:
 
@@ -208,6 +209,15 @@ because CI rebuilt the APKs; only the published checksums above are authoritativ
 folder `/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.5-fork/` holds the exact
 published assets and their `SHA256SUMS.txt`.
 
+### 9.4.6 release
+
+`9.4.6` (`versionCode 1037`) adds Mist Scans (`MISTSCANS`) on `mistscans.org` and ships
+parser artifact `351a59fe` (the parsers repository's `feature/mist-scans` commit), so the
+`MISTSCANS` entry is live instead of inert. Source-specific behaviour: the site is behind a
+Cloudflare challenge (cleared through the app's captcha screen), coin-locked chapters are
+skipped, and the site's browse filter returns a fixed 40-series page that ignores paging,
+so `getListPage` returns nothing for page > 1.
+
 ## One-time reinstall for existing 9.4.2 users
 
 Users who installed a debug-signed `9.4.2` build must do this once:
@@ -242,7 +252,7 @@ normally.
 Release and CI builds use the public JitPack coordinate:
 
 ```text
-com.github.DrShahzad784:kotatsu-parsers-redo:a6754ed5
+com.github.DrShahzad784:kotatsu-parsers-redo:351a59fe
 ```
 
 The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency excludes:
@@ -251,16 +261,15 @@ The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency e
 - `com.squareup.okhttp3:okhttp-jvm` — the app resolves OkHttp for Android
 
 The artifact is built from this fork's parser repository because it contains the Lua Comic
-repair and the AquaManga domain update on top of `22e1c623`.
+repair, the AquaManga domain update and the Mist Scans parser on top of `22e1c623`.
 
-**Pending: the Mist Scans version bump.** The Mist Scans parser lives on the parsers repository's
-`feature/mist-scans` branch and is not in `a6754ed5`. Until that branch is pushed and JitPack has built
-its commit, the pinned artifact has no `MISTSCANS` parser, so the whitelist entry is inert and the source
-simply never appears. After pushing, set `parsers` in `gradle/libs.versions.toml` to the new commit hash
-and rebuild; no app code change is needed beyond that. The test APK for `9.4.5` was built by installing the
-jar of the parsers working copy into a throwaway local Maven repository as
-`com.github.DrShahzad784:kotatsu-parsers-redo:a6754ed5`, adding that repository to `settings.gradle` for
-the build only and reverting it afterwards, so a clean checkout still resolves the published artifact. It includes the repaired AsuraComic
+**Mist Scans (resolved in 9.4.6).** The Mist Scans parser is the parsers repository's
+`feature/mist-scans` commit `351a59fe`, pushed to GitHub and built by JitPack; `parsers` in
+`gradle/libs.versions.toml` points at it. While it was unpublished, a local test APK was built by
+installing the parsers working-copy jar into a throwaway local Maven repository as
+`com.github.DrShahzad784:kotatsu-parsers-redo:a6754ed5` and adding that repository to
+`settings.gradle` for the build only; that repository entry was reverted, so a clean checkout resolves
+only the published artifact. The library includes the repaired AsuraComic
 parser and the parsers-bundle API: `MangaParserSource` is no longer an enum but a list of
 `ParserMangaSource` values, and `MangaLoaderContext` exposes a `ParsersBundle`. This app uses
 the parser set compiled into the artifact (`ParsersBundleImpl`); it does not download parser
@@ -366,7 +375,7 @@ memory.
 | `.github/workflows/release.yml` | Tag-driven signed release pipeline |
 | `keystore.properties.example` | Local signing configuration template |
 | `app/build.gradle` | Version, signing config, ABI splits |
-| `gradle/libs.versions.toml` | Parser version (`parsers = "a6754ed5"`) |
+| `gradle/libs.versions.toml` | Parser version (`parsers = "351a59fe"`) |
 
 ## Handoff checklist for future sessions
 
