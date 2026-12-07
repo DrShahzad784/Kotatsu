@@ -211,12 +211,32 @@ published assets and their `SHA256SUMS.txt`.
 
 ### 9.4.6 release
 
-`9.4.6` (`versionCode 1037`) adds Mist Scans (`MISTSCANS`) on `mistscans.org` and ships
-parser artifact `351a59fe` (the parsers repository's `feature/mist-scans` commit), so the
+`9.4.6` (`versionCode 1037`) was published on 2026-12-07 by the tag-driven Release workflow
+from tag `v9.4.6-fork` (commit `d9768f6cf`). It adds Mist Scans (`MISTSCANS`) on `mistscans.org`
+and ships parser artifact `351a59fe` (the parsers repository's `feature/mist-scans` commit), so the
 `MISTSCANS` entry is live instead of inert. Source-specific behaviour: the site is behind a
 Cloudflare challenge (cleared through the app's captcha screen), coin-locked chapters are
 skipped, and the site's browse filter returns a fixed 40-series page that ignores paging,
 so `getListPage` returns nothing for page > 1.
+
+Release page:
+<https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.6-fork>
+
+Published APK SHA-256 checksums (from the release `SHA256SUMS.txt`):
+
+```text
+f312e6b9ebee5b0afb76516f06e1bb141b8fc42938ab76b8e7323ec45f16ab45  Kotatsu-Undo-9.4.6-fork-arm64-v8a.apk
+2d89640a2e04f3246e748253445b61c9a07c81eca9281f43d9c03f85d3d7a6e6  Kotatsu-Undo-9.4.6-fork-armeabi-v7a.apk
+cfd26359c670597b7f7eed644a1778465214582be04cf37d595b921d9ff931cd  Kotatsu-Undo-9.4.6-fork-universal.apk
+941f600d3e97635c145b8496d12ac4f26352346d1c7503045f36065cbeca5111  Kotatsu-Undo-9.4.6-fork-x86.apk
+cbf96f0d866630b3b86d995d31a59af59d31c1fbc76060fcd732af7a24d8d048  Kotatsu-Undo-9.4.6-fork-x86_64.apk
+```
+
+All five downloaded assets passed `sha256sum -c SHA256SUMS.txt`; the universal APK reports
+`versionCode 1037` / `versionName 9.4.6`, is signed by `47f1674a…abc75`, and its `classes.dex`
+contains `MISTSCANS`. The folder
+`/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.6-fork/` holds the exact published
+assets and their `SHA256SUMS.txt`.
 
 ## One-time reinstall for existing 9.4.2 users
 
