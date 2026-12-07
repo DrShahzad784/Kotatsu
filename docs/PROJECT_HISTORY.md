@@ -177,6 +177,31 @@ the APKs, so only the published checksums above are authoritative. The folder
 `/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.4-fork/` was refreshed with
 the exact published assets and their `SHA256SUMS.txt`.
 
+### 9.4.5 release
+
+`9.4.5` (`versionCode 1036`) was published on 2026-12-07 by the tag-driven Release
+workflow from tag `v9.4.5-fork` (commit `a362a04cd`). It adds AquaManga
+(`AQUAMANGA`) on `aquamanga.io`, ships parser artifact `a6754ed5`, and uses the same
+five-APK split layout and permanent `47f1…` signature, so it updates `9.4.4` in place.
+
+Release page:
+<https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.5-fork>
+
+Published APK SHA-256 checksums (from the release `SHA256SUMS.txt`):
+
+```text
+161e9a4d6ad483b09dfe13c3ee5eb3ef5a343a6c566118c931dde64dd40c9226  Kotatsu-Undo-9.4.5-fork-arm64-v8a.apk
+504dd9254aca62e892ee0914087602ee17361096edd4ac8043436fd104797f96  Kotatsu-Undo-9.4.5-fork-armeabi-v7a.apk
+0017fb2db0c2a542335c1d924e56c2596cb90a895531fb932dea355421a29237  Kotatsu-Undo-9.4.5-fork-universal.apk
+483479ead057b76f5243c816c03bd10343219313c4d6e3d694aaf1302f1df5ea  Kotatsu-Undo-9.4.5-fork-x86.apk
+f471af32783e1ccebc60e243567b37f29fe4190841deec6c8ee6304f531bbd48  Kotatsu-Undo-9.4.5-fork-x86_64.apk
+```
+
+As with `9.4.4`, a local pre-release build was made first and its checksums differed
+because CI rebuilt the APKs; only the published checksums above are authoritative. The
+folder `/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.5-fork/` holds the exact
+published assets and their `SHA256SUMS.txt`.
+
 ## One-time reinstall for existing 9.4.2 users
 
 Users who installed a debug-signed `9.4.2` build must do this once:
@@ -185,7 +210,7 @@ Users who installed a debug-signed `9.4.2` build must do this once:
 2. Go to **Settings → Backup and restore → Create data backup**.
 3. Save the backup outside the app.
 4. Uninstall the old app.
-5. Install `Kotatsu-Undo-9.4.4-fork-universal.apk`.
+5. Install `Kotatsu-Undo-9.4.5-fork-universal.apk`.
 6. Go to **Settings → Backup and restore → Restore from backup**.
 
 The backup includes favorites, history, categories, bookmarks, tags, statistics, and source
@@ -345,7 +370,7 @@ memory.
 |---|---|
 | `dfb2fb8c5` | Release 9.4.4: remove broken sources, update AsuraComic, add Lua Comic with a repaired parser |
 | `bf976fe07` | Record the published 9.4.4 release checksums |
-| _Unreleased_ | Add AquaManga (`AQUAMANGA`, `aquamanga.io`); app version 9.4.5 |
+| `a362a04cd` | Release 9.4.5: add AquaManga (`AQUAMANGA`, `aquamanga.io`); parser `a6754ed5` |
 | `77e445854` | Restrict the app to the curated manga source list |
 | `299de0991` | Remove external community links from the README |
 | `0a6845100` | Keep the F-Droid sideloading policy link |
