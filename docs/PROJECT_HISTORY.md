@@ -213,7 +213,7 @@ published assets and their `SHA256SUMS.txt`.
 
 `9.4.6` (`versionCode 1037`) was published on 2026-12-07 by the tag-driven Release workflow
 from tag `v9.4.6-fork` (commit `d9768f6cf`). It adds Mist Scans (`MISTSCANS`) on `mistscans.org`
-and ships parser artifact `351a59fe` (the parsers repository's `feature/mist-scans` commit), so the
+and ships parser artifact `351a59fe` (the parsers repository's `mist-scans` branch commit), so the
 `MISTSCANS` entry is live instead of inert. Source-specific behaviour: the site is behind a
 Cloudflare challenge (cleared through the app's captcha screen), coin-locked chapters are
 skipped, and the site's browse filter returns a fixed 40-series page that ignores paging,
@@ -284,7 +284,7 @@ The artifact is built from this fork's parser repository because it contains the
 repair, the AquaManga domain update and the Mist Scans parser on top of `22e1c623`.
 
 **Mist Scans (resolved in 9.4.6).** The Mist Scans parser is the parsers repository's
-`feature/mist-scans` commit `351a59fe`, pushed to GitHub and built by JitPack; `parsers` in
+`mist-scans` branch commit `351a59fe` (pull request #1), pushed to GitHub and built by JitPack; `parsers` in
 `gradle/libs.versions.toml` points at it. While it was unpublished, a local test APK was built by
 installing the parsers working-copy jar into a throwaway local Maven repository as
 `com.github.DrShahzad784:kotatsu-parsers-redo:a6754ed5` and adding that repository to
