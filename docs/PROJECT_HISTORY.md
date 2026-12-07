@@ -4,7 +4,7 @@ This file is the long-term memory for the Kotatsu-Undo fork. Read it before maki
 release, signing, or source-list changes. Update it at the end of any session that
 changes the build, signing, release process, or source policy.
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-07
 
 ## Repository identity
 
@@ -41,8 +41,8 @@ Release builds are sideloaded; the app is not published on Google Play.
 
 ## Source policy snapshot
 
-- The app exposes **27 parser keys** for the **30 requested source names** (the original 28 plus
-  Lua Comic and AquaManga).
+- The app exposes **28 parser keys** for the **31 requested source names** (the original 28 plus
+  Lua Comic, AquaManga, and Mist Scans).
 - Four requested sources are unavailable because the parser library has no working parser for
   them: **Manga Demon**, **Digital Comic Museum**, **Atsumaru**, and **Comic Asura**.
 - The broken `ASURASCANSGG` (AsuraScansGg) and `MANGAKAKALOT` (Mangakakalot.gg) parsers were
@@ -53,6 +53,12 @@ Release builds are sideloaded; the app is not published on Google Play.
   `28d5a24f`.
 - AquaManga (`AQUAMANGA`) was added on request. Its old `aquareader.org` domain returns HTTP 410;
   the fork's parser now uses `aquamanga.io` (`a6754ed5`).
+- Mist Scans (`MISTSCANS`, mistscans.org) was added on request. Every plain request to the site gets
+  Cloudflare's challenge page, so the parser enables `ConfigKey.InterceptCloudflare` and the source loads
+  only after the challenge has been cleared once through the app's captcha screen. Coin-locked chapters
+  return no pages and the parser leaves them out. Parser tests cannot cover this source from CI: the
+  challenge page fails them before any parsing happens, which the parsers repo already documents as the
+  expected red for Cloudflare-protected sites.
 - Some source names map to more than one parser key (for example Hive and Read Comics). Those
   variants are intentional and documented in
   [`docs/ALLOWED_SOURCES.md`](ALLOWED_SOURCES.md).
@@ -245,7 +251,16 @@ The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency e
 - `com.squareup.okhttp3:okhttp-jvm` — the app resolves OkHttp for Android
 
 The artifact is built from this fork's parser repository because it contains the Lua Comic
-repair and the AquaManga domain update on top of `22e1c623`. It includes the repaired AsuraComic
+repair and the AquaManga domain update on top of `22e1c623`.
+
+**Pending: the Mist Scans version bump.** The Mist Scans parser lives on the parsers repository's
+`feature/mist-scans` branch and is not in `a6754ed5`. Until that branch is pushed and JitPack has built
+its commit, the pinned artifact has no `MISTSCANS` parser, so the whitelist entry is inert and the source
+simply never appears. After pushing, set `parsers` in `gradle/libs.versions.toml` to the new commit hash
+and rebuild; no app code change is needed beyond that. The test APK for `9.4.5` was built by installing the
+jar of the parsers working copy into a throwaway local Maven repository as
+`com.github.DrShahzad784:kotatsu-parsers-redo:a6754ed5`, adding that repository to `settings.gradle` for
+the build only and reverting it afterwards, so a clean checkout still resolves the published artifact. It includes the repaired AsuraComic
 parser and the parsers-bundle API: `MangaParserSource` is no longer an enum but a list of
 `ParserMangaSource` values, and `MangaLoaderContext` exposes a `ParsersBundle`. This app uses
 the parser set compiled into the artifact (`ParsersBundleImpl`); it does not download parser

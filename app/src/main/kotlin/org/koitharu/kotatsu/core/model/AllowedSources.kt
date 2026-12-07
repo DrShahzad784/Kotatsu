@@ -33,6 +33,7 @@ object AllowedSources {
 		"MANGATARO",
 		"MANHWA18",
 		"MANHWATOP",
+		"MISTSCANS",
 		"QISCANS",
 		"READCOMICONLINE",
 		"READCOMICSONLINE",

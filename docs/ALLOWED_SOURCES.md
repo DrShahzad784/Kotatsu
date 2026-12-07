@@ -32,7 +32,7 @@ This file is the record for future sessions and contributors. The code that enfo
 
 ## Current sources
 
-The 30 names below are the requested list, in the original order, plus Lua Comic and AquaManga.
+The 31 names below are the requested list, in the original order, plus Lua Comic, AquaManga, and Mist Scans.
 
 | # | Source | Parser key(s) | Notes |
 |---:|---|---|---|
@@ -66,8 +66,9 @@ The 30 names below are the requested list, in the original order, plus Lua Comic
 | 28 | Manhwa18.net | `MANHWA18` | Other Manhwa18 domains intentionally excluded |
 | 29 | Lua Comic | `LUACOMIC_COM` | luacomic.org; added later on request. Some chapters are paywalled, so only free chapters are readable |
 | 30 | AquaManga | `AQUAMANGA` | aquamanga.io; added later on request (the old aquareader.org domain returns 410) |
+| 31 | Mist Scans | `MISTSCANS` | mistscans.org; added later on request. The site answers with a Cloudflare challenge, so it has to be cleared once through the app's captcha screen before the source can load. Some chapters are coin-locked and are not listed |
 
-Total: **27 parser keys** are enabled (30 requested names, minus 4 unavailable and 1 duplicate,
+Total: **28 parser keys** are enabled (31 names, minus 4 unavailable and 1 duplicate,
 plus the extra Hive and Read Comics variants chosen explicitly).
 
 ## Where the filter is applied
