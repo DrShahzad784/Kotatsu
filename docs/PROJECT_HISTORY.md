@@ -16,9 +16,9 @@ changes the build, signing, release process, or source policy.
 | Release package | `org.koitharu.kotatsu.fork` |
 | Debug package | `org.koitharu.kotatsu.debug` |
 | Nightly package | `org.koitharu.kotatsu.nightly` |
-| Current version | `9.4.4` (`versionCode 1035`) |
+| Current version | `9.4.5` (`versionCode 1036`) |
 | Min / target SDK | 23 / 36 |
-| Latest release | <https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.4-fork> |
+| Latest release | <https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.5-fork> |
 
 Kotatsu-Undo installs alongside official Kotatsu because of the `.fork` package suffix.
 Release builds are sideloaded; the app is not published on Google Play.
@@ -30,8 +30,8 @@ Release builds are sideloaded; the app is not published on Google Play.
    are exposed. The canonical list and the procedure for adding a source are in
    [`docs/ALLOWED_SOURCES.md`](ALLOWED_SOURCES.md).
 2. **Source filtering lives in the app.** All filtering is done in this repository. The parser
-   repository is changed only to repair a requested source (the Lua Comic repair), never to
-   enable or hide sources.
+   repository is changed only to repair a requested source (the Lua Comic repair and the
+   AquaManga domain update), never to enable or hide sources.
 3. **README cleanup.** Original community/site/Discord/Telegram/Weblate links were removed.
    The F-Droid sideloading policy link was deliberately kept for possible future F-Droid use.
 4. **Permanent release signing.** Release APKs are signed by a dedicated key held in GitHub
@@ -41,8 +41,8 @@ Release builds are sideloaded; the app is not published on Google Play.
 
 ## Source policy snapshot
 
-- The app exposes **26 parser keys** for the **29 requested source names** (the original 28 plus
-  Lua Comic).
+- The app exposes **27 parser keys** for the **30 requested source names** (the original 28 plus
+  Lua Comic and AquaManga).
 - Four requested sources are unavailable because the parser library has no working parser for
   them: **Manga Demon**, **Digital Comic Museum**, **Atsumaru**, and **Comic Asura**.
 - The broken `ASURASCANSGG` (AsuraScansGg) and `MANGAKAKALOT` (Mangakakalot.gg) parsers were
@@ -51,6 +51,8 @@ Release builds are sideloaded; the app is not published on Google Play.
 - Lua Comic (`LUACOMIC_COM`) required a parser repair in the fork: upstream marked it broken at
   the dead `luacomic.com`; the fork's parser now uses `luacomic.org` and is included in
   `28d5a24f`.
+- AquaManga (`AQUAMANGA`) was added on request. Its old `aquareader.org` domain returns HTTP 410;
+  the fork's parser now uses `aquamanga.io` (`a6754ed5`).
 - Some source names map to more than one parser key (for example Hive and Read Comics). Those
   variants are intentional and documented in
   [`docs/ALLOWED_SOURCES.md`](ALLOWED_SOURCES.md).
@@ -134,7 +136,8 @@ survives an OS reinstall, such as a password manager or encrypted cloud storage.
 | `9.4.2` | 2026-11-24 | Debug key | Pre-release, superseded | Original APKs |
 | `v9.4.2-fork` | 2026-12-05 | Debug key | Superseded | Re-release with custom sources; old app must be uninstalled once |
 | `v9.4.3-fork` | 2026-12-05 | Permanent release key | Superseded | First CI-built, permanently signed release; version code `1034` |
-| `v9.4.4-fork` | 2026-12-06 | Permanent release key | **Latest** | Adds Lua Comic, updates AsuraComic, removes broken AsuraScansGg/Mangakakalot.gg; version code `1035` |
+| `v9.4.4-fork` | 2026-12-06 | Permanent release key | Superseded | Adds Lua Comic, updates AsuraComic, removes broken AsuraScansGg/Mangakakalot.gg; version code `1035` |
+| `v9.4.5-fork` | 2026-12-07 | Permanent release key | **Latest** | Adds AquaManga on `aquamanga.io`; version code `1036` |
 
 `v9.4.3-fork` contains five APKs plus `SHA256SUMS.txt`:
 
@@ -208,7 +211,7 @@ normally.
 Release and CI builds use the public JitPack coordinate:
 
 ```text
-com.github.DrShahzad784:kotatsu-parsers-redo:28d5a24f
+com.github.DrShahzad784:kotatsu-parsers-redo:a6754ed5
 ```
 
 The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency excludes:
@@ -217,10 +220,11 @@ The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency e
 - `com.squareup.okhttp3:okhttp-jvm` — the app resolves OkHttp for Android
 
 The artifact is built from this fork's parser repository because it contains the Lua Comic
-repair on top of `22e1c623`. It includes the repaired AsuraComic parser and the parsers-bundle
-API: `MangaParserSource` is no longer an enum but a list of `ParserMangaSource` values, and
-`MangaLoaderContext` exposes a `ParsersBundle`. This app uses the parser set compiled into the
-artifact (`ParsersBundleImpl`); it does not download parser bundles at runtime.
+repair and the AquaManga domain update on top of `22e1c623`. It includes the repaired AsuraComic
+parser and the parsers-bundle API: `MangaParserSource` is no longer an enum but a list of
+`ParserMangaSource` values, and `MangaLoaderContext` exposes a `ParsersBundle`. This app uses
+the parser set compiled into the artifact (`ParsersBundleImpl`); it does not download parser
+bundles at runtime.
 
 `mavenLocal()` is intentionally not part of the build anymore, so a clean checkout can
 build without a local parser publish step.
@@ -322,7 +326,7 @@ memory.
 | `.github/workflows/release.yml` | Tag-driven signed release pipeline |
 | `keystore.properties.example` | Local signing configuration template |
 | `app/build.gradle` | Version, signing config, ABI splits |
-| `gradle/libs.versions.toml` | Parser version (`parsers = "28d5a24f"`) |
+| `gradle/libs.versions.toml` | Parser version (`parsers = "a6754ed5"`) |
 
 ## Handoff checklist for future sessions
 
@@ -340,6 +344,8 @@ memory.
 | Commit | Description |
 |---|---|
 | `dfb2fb8c5` | Release 9.4.4: remove broken sources, update AsuraComic, add Lua Comic with a repaired parser |
+| `bf976fe07` | Record the published 9.4.4 release checksums |
+| _Unreleased_ | Add AquaManga (`AQUAMANGA`, `aquamanga.io`); app version 9.4.5 |
 | `77e445854` | Restrict the app to the curated manga source list |
 | `299de0991` | Remove external community links from the README |
 | `0a6845100` | Keep the F-Droid sideloading policy link |

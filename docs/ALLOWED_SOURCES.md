@@ -32,7 +32,7 @@ This file is the record for future sessions and contributors. The code that enfo
 
 ## Current sources
 
-The 29 names below are the requested list, in the original order, plus Lua Comic.
+The 30 names below are the requested list, in the original order, plus Lua Comic and AquaManga.
 
 | # | Source | Parser key(s) | Notes |
 |---:|---|---|---|
@@ -65,8 +65,9 @@ The 29 names below are the requested list, in the original order, plus Lua Comic
 | 27 | Atsumaru | — | **Unavailable**: no parser exists in the library |
 | 28 | Manhwa18.net | `MANHWA18` | Other Manhwa18 domains intentionally excluded |
 | 29 | Lua Comic | `LUACOMIC_COM` | luacomic.org; added later on request. Some chapters are paywalled, so only free chapters are readable |
+| 30 | AquaManga | `AQUAMANGA` | aquamanga.io; added later on request (the old aquareader.org domain returns 410) |
 
-Total: **26 parser keys** are enabled (29 requested names, minus 4 unavailable and 1 duplicate,
+Total: **27 parser keys** are enabled (30 requested names, minus 4 unavailable and 1 duplicate,
 plus the extra Hive and Read Comics variants chosen explicitly).
 
 ## Where the filter is applied

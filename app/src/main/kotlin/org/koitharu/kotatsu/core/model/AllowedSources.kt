@@ -14,6 +14,7 @@ import org.koitharu.kotatsu.parsers.model.MangaSource
 object AllowedSources {
 
 	private val names: Set<String> = setOf(
+		"AQUAMANGA",
 		"ASURASCANS",
 		"COMICK_FUN",
 		"COMIX",

@@ -76,8 +76,8 @@ Then build:
 4. Create and push a tag:
 
    ```bash
-   git tag v9.4.4-fork
-   git push origin v9.4.4-fork
+   git tag v9.4.5-fork
+   git push origin v9.4.5-fork
    ```
 
 The **Release** workflow builds all ABI APKs, signs them with the release key,
