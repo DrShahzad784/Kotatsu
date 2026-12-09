@@ -244,6 +244,34 @@ contains `MISTSCANS`. The folder
 `/home/shahzad/Desktop/Folder/Kotatsu/Kotatsu-Undo-9.4.6-fork/` holds the exact published
 assets and their `SHA256SUMS.txt`.
 
+### 9.4.7 release
+
+`9.4.7` (`versionCode 1038`) was published on 2026-12-09 by the tag-driven Release workflow
+from tag `v9.4.7-fork` (commit `d69ebf15f`). It adds Toonkotsu (`TOONKOTSU`) on `toonkotsu.com`
+with a repaired parser, ships parser artifact `ca36b52d…`, and keeps the five-APK split layout
+and permanent `47f1…` signature, so it updates `9.4.6` in place.
+
+The parser rewrite is on branch `fix/toonkotsu` of the parsers repository: the site moved from
+`/title/` and the `/cdn/v1` API to `/manga/` pages with Next.js flight data, and page images now
+come from `img.toonkotsu.com/api/page`. The old parser returned 404 for every request.
+
+Release page:
+<https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.7-fork>
+
+Published APK SHA-256 checksums (from the release `SHA256SUMS.txt`):
+
+```text
+cb8f8c32bfdcf7248a5bbe506a6d71abfb5a9567bcbb4de622a95dd572381094  Kotatsu-Undo-9.4.7-fork-arm64-v8a.apk
+685e8617fbe6b6d58a9ebd6d55be301cb69d01bdd3e0cee59c8980c6f7f8d9f4  Kotatsu-Undo-9.4.7-fork-armeabi-v7a.apk
+4eec51dd5e7bf0844ac37625ebe46b5e65ef5237535b3e5d827f01806637cfd0  Kotatsu-Undo-9.4.7-fork-universal.apk
+95af5009f52a332676a67ecc9a5347ee7b78a33e9e98cb126d9a2d362906e3bf  Kotatsu-Undo-9.4.7-fork-x86.apk
+92b8eb0e687d21634b5fa9bf57338939385ed3f41e50277b1ce403485669d8c0  Kotatsu-Undo-9.4.7-fork-x86_64.apk
+```
+
+The downloaded universal APK passed `sha256sum -c SHA256SUMS.txt`, reports `versionCode 1038` /
+`versionName 9.4.7`, is signed by `47f1674a…abc75`, and its `classes.dex` contains the new
+`img.toonkotsu.com/api/page` page URL.
+
 ## One-time reinstall for existing 9.4.2 users
 
 Users who installed a debug-signed `9.4.2` build must do this once:
