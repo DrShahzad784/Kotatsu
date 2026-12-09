@@ -4,7 +4,7 @@ This file is the long-term memory for the Kotatsu-Undo fork. Read it before maki
 release, signing, or source-list changes. Update it at the end of any session that
 changes the build, signing, release process, or source policy.
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-09
 
 ## Repository identity
 
@@ -16,9 +16,9 @@ changes the build, signing, release process, or source policy.
 | Release package | `org.koitharu.kotatsu.fork` |
 | Debug package | `org.koitharu.kotatsu.debug` |
 | Nightly package | `org.koitharu.kotatsu.nightly` |
-| Current version | `9.4.5` (`versionCode 1036`) |
+| Current version | `9.4.7` (`versionCode 1038`) |
 | Min / target SDK | 23 / 36 |
-| Latest release | <https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.5-fork> |
+| Latest release | <https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.7-fork> |
 
 Kotatsu-Undo installs alongside official Kotatsu because of the `.fork` package suffix.
 Release builds are sideloaded; the app is not published on Google Play.
@@ -41,8 +41,8 @@ Release builds are sideloaded; the app is not published on Google Play.
 
 ## Source policy snapshot
 
-- The app exposes **28 parser keys** for the **31 requested source names** (the original 28 plus
-  Lua Comic, AquaManga, and Mist Scans).
+- The app exposes **29 parser keys** for the **32 requested source names** (the original 28 plus
+  Lua Comic, AquaManga, Mist Scans, and Toonkotsu).
 - Four requested sources are unavailable because the parser library has no working parser for
   them: **Manga Demon**, **Digital Comic Museum**, **Atsumaru**, and **Comic Asura**.
 - The broken `ASURASCANSGG` (AsuraScansGg) and `MANGAKAKALOT` (Mangakakalot.gg) parsers were
@@ -59,6 +59,11 @@ Release builds are sideloaded; the app is not published on Google Play.
   return no pages and the parser leaves them out. Parser tests cannot cover this source from CI: the
   challenge page fails them before any parsing happens, which the parsers repo already documents as the
   expected red for Cloudflare-protected sites.
+- Toonkotsu (`TOONKOTSU`, toonkotsu.com) was added on request. The site rebuilt its pages: the old
+  `/title/` links and `/cdn/v1` API return 404, so the parser now reads `/manga/` pages, the Next.js
+  flight data for the full chapter list, and `img.toonkotsu.com/api/page` for pages. The site is
+  behind a Cloudflare challenge, cleared once through the app's captcha screen. Parser commit
+  `ca36b52d` on branch `fix/toonkotsu`.
 - Some source names map to more than one parser key (for example Hive and Read Comics). Those
   variants are intentional and documented in
   [`docs/ALLOWED_SOURCES.md`](ALLOWED_SOURCES.md).
@@ -144,7 +149,8 @@ survives an OS reinstall, such as a password manager or encrypted cloud storage.
 | `v9.4.3-fork` | 2026-12-05 | Permanent release key | Superseded | First CI-built, permanently signed release; version code `1034` |
 | `v9.4.4-fork` | 2026-12-06 | Permanent release key | Superseded | Adds Lua Comic, updates AsuraComic, removes broken AsuraScansGg/Mangakakalot.gg; version code `1035` |
 | `v9.4.5-fork` | 2026-12-07 | Permanent release key | Superseded | Adds AquaManga on `aquamanga.io`; version code `1036` |
-| `v9.4.6-fork` | 2026-12-07 | Permanent release key | **Latest** | Adds Mist Scans on `mistscans.org`; parsers `351a59fe`; version code `1037` |
+| `v9.4.6-fork` | 2026-12-07 | Permanent release key | Superseded | Adds Mist Scans on `mistscans.org`; parsers `351a59fe`; version code `1037` |
+| `v9.4.7-fork` | 2026-12-09 | Permanent release key | **Latest** | Adds Toonkotsu on `toonkotsu.com` with a repaired parser; parsers `ca36b52d…`; version code `1038` |
 
 `v9.4.3-fork` contains five APKs plus `SHA256SUMS.txt`:
 
@@ -272,7 +278,7 @@ normally.
 Release and CI builds use the public JitPack coordinate:
 
 ```text
-com.github.DrShahzad784:kotatsu-parsers-redo:351a59fe
+com.github.DrShahzad784:kotatsu-parsers-redo:ca36b52d6b42156d9c8e85462fd67eacf29cf4af
 ```
 
 The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency excludes:
@@ -281,7 +287,13 @@ The version is set by `parsers` in `gradle/libs.versions.toml`. The dependency e
 - `com.squareup.okhttp3:okhttp-jvm` — the app resolves OkHttp for Android
 
 The artifact is built from this fork's parser repository because it contains the Lua Comic
-repair, the AquaManga domain update and the Mist Scans parser on top of `22e1c623`.
+repair, the AquaManga domain update, the Mist Scans parser and the Toonkotsu repair.
+
+**Toonkotsu (resolved in 9.4.7).** The parsed site rebuilt its pages. Links moved from
+`/title/<id>` to `/manga/<id>`, the `/cdn/v1` JSON API is gone, chapters live in the Next.js
+flight payload, and pages come from `img.toonkotsu.com/api/page`. The repair is commit
+`ca36b52d` on branch `fix/toonkotsu`, built by JitPack and used by `parsers` in
+`gradle/libs.versions.toml`.
 
 **Mist Scans (resolved in 9.4.6).** The Mist Scans parser is the parsers repository's
 `mist-scans` branch commit `351a59fe` (pull request #1), pushed to GitHub and built by JitPack; `parsers` in
@@ -395,7 +407,7 @@ memory.
 | `.github/workflows/release.yml` | Tag-driven signed release pipeline |
 | `keystore.properties.example` | Local signing configuration template |
 | `app/build.gradle` | Version, signing config, ABI splits |
-| `gradle/libs.versions.toml` | Parser version (`parsers = "351a59fe"`) |
+| `gradle/libs.versions.toml` | Parser version (`parsers = "ca36b52d…"`) |
 
 ## Handoff checklist for future sessions
 
@@ -422,3 +434,4 @@ memory.
 | `c41bf671c` | Fix the Android SDK setup in the release workflow |
 | `74cdaba51` | Remove the unused foojay toolchain plugin; cap CI Kotlin daemon memory |
 | `b8aeae53b` | Use a clean version in generated release titles |
+| `ca36b52d` | Toonkotsu: repair the parser for the rebuilt site (parsers repo, branch `fix/toonkotsu`) |
