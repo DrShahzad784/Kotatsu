@@ -37,6 +37,7 @@ import okio.use
 import org.jetbrains.annotations.Blocking
 import org.koitharu.kotatsu.core.LocalizedAppContext
 import org.koitharu.kotatsu.core.image.BitmapDecoderCompat
+import org.koitharu.kotatsu.core.image.SvgPageImage
 import org.koitharu.kotatsu.core.network.CommonHeaders
 import org.koitharu.kotatsu.core.network.MangaHttpClient
 import org.koitharu.kotatsu.core.network.imageproxy.ImageProxyInterceptor
@@ -283,7 +284,8 @@ class PageLoader @Inject constructor(
 		val pageUrl = getPageUrl(page)
 		check(pageUrl.isNotBlank()) { "Cannot obtain full image url for $page" }
 		if (!skipCache) {
-			cache.get(pageUrl)?.let { return it.toUri() }
+			// Cached SVG page containers cannot be drawn, they are loaded again as raster images
+			cache.get(pageUrl)?.takeUnless { file -> SvgPageImage.isSvgPageFile(file) }?.let { return it.toUri() }
 		}
 		val uri = pageUrl.toUri()
 		return when {
@@ -299,9 +301,11 @@ class PageLoader @Inject constructor(
 					downloadSlowdownDispatcher.delay(page.source)
 				}
 				val request = createPageRequest(pageUrl, page.source)
-				imageProxyInterceptor.interceptPageRequest(request, okHttp).ensureSuccess().use { response ->
-					response.requireBody().withProgress(progress).use {
-						cache.set(pageUrl, it.source(), it.contentType()?.toMimeType())
+				imageProxyInterceptor.interceptPageRequest(request, okHttp).ensureSuccess().use { rawResponse ->
+					SvgPageImage.unwrap(rawResponse).use { response ->
+						response.requireBody().withProgress(progress).use {
+							cache.set(pageUrl, it.source(), it.contentType()?.toMimeType())
+						}
 					}
 				}.toUri()
 			}

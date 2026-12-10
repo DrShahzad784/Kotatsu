@@ -45,6 +45,7 @@ import okio.sink
 import okio.use
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.image.BitmapDecoderCompat
+import org.koitharu.kotatsu.core.image.SvgPageImage
 import org.koitharu.kotatsu.core.model.ids
 import org.koitharu.kotatsu.core.model.isLocal
 import org.koitharu.kotatsu.core.network.MangaHttpClient
@@ -399,6 +400,7 @@ class DownloadWorker @AssistedInject constructor(
 		slowdownDispatcher.delay(source)
 		return imageProxyInterceptor.interceptPageRequest(request, okHttp)
 			.ensureSuccess()
+			.let { SvgPageImage.unwrap(it) }
 			.use { response ->
 				var file: File? = null
 				try {

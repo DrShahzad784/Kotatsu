@@ -7,6 +7,7 @@ import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runInterruptible
 import okhttp3.OkHttpClient
+import org.koitharu.kotatsu.core.image.SvgPageImage
 import org.koitharu.kotatsu.core.network.MangaHttpClient
 import org.koitharu.kotatsu.core.network.imageproxy.ImageProxyInterceptor
 import org.koitharu.kotatsu.core.parser.MangaDataRepository
@@ -82,7 +83,8 @@ class DetectReaderModeUseCase @Inject constructor(
 
 			else -> {
 				val request = PageLoader.createPageRequest(url, page.source)
-				imageProxyInterceptor.interceptPageRequest(request, okHttpClient).use {
+				val rawResponse = imageProxyInterceptor.interceptPageRequest(request, okHttpClient)
+				SvgPageImage.unwrap(rawResponse).use {
 					runInterruptible(Dispatchers.IO) {
 						getBitmapSize(it.body?.byteStream())
 					}

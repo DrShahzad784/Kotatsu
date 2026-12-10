@@ -19,6 +19,7 @@ import okio.FileSystem
 import okio.Path.Companion.toOkioPath
 import org.koitharu.kotatsu.core.network.MangaHttpClient
 import org.koitharu.kotatsu.core.network.imageproxy.ImageProxyInterceptor
+import org.koitharu.kotatsu.core.image.SvgPageImage
 import org.koitharu.kotatsu.core.parser.MangaRepository
 import org.koitharu.kotatsu.core.util.MimeTypes
 import org.koitharu.kotatsu.core.util.ext.fetch
@@ -54,7 +55,8 @@ class MangaPageFetcher(
 		val repo = mangaRepositoryFactory.create(page.source)
 		val pageUrl = repo.getPageUrl(page)
 		if (options.diskCachePolicy.readEnabled) {
-			pagesCache[pageUrl]?.let { file ->
+			// Cached SVG page containers cannot be drawn, they are loaded again as raster images
+			pagesCache[pageUrl]?.takeUnless { file -> SvgPageImage.isSvgPageFile(file) }?.let { file ->
 				return SourceFetchResult(
 					source = ImageSource(file.toOkioPath(), options.fileSystem),
 					mimeType = MimeTypes.getMimeTypeFromExtension(file.name)?.toString(),
@@ -73,7 +75,8 @@ class MangaPageFetcher(
 
 	private suspend fun fetchPage(pageUrl: String): FetchResult {
 		val request = PageLoader.createPageRequest(pageUrl, page.source)
-		return imageProxyInterceptor.interceptPageRequest(request, okHttpClient).use { response ->
+		val rawResponse = imageProxyInterceptor.interceptPageRequest(request, okHttpClient)
+		return SvgPageImage.unwrap(rawResponse).use { response ->
 			if (!response.isSuccessful) {
 				throw HttpException(response.toNetworkResponse())
 			}
