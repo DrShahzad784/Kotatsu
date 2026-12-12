@@ -19,7 +19,6 @@ import org.koitharu.kotatsu.core.util.ext.asArrayList
 import org.koitharu.kotatsu.core.util.ext.printStackTraceDebug
 import org.koitharu.kotatsu.parsers.util.await
 import org.koitharu.kotatsu.parsers.util.json.mapJSONNotNull
-import org.koitharu.kotatsu.parsers.util.parseJsonArray
 import org.koitharu.kotatsu.parsers.util.runCatchingCancellable
 import org.koitharu.kotatsu.parsers.util.suspendlazy.getOrNull
 import javax.inject.Inject
@@ -52,7 +51,20 @@ class AppUpdateRepository @Inject constructor(
 		val request = Request.Builder()
 			.get()
 			.url(releasesUrl)
-		val jsonArray = okHttp.newCall(request.build()).await().parseJsonArray()
+			.header("Accept", "application/vnd.github+json")
+			.header("User-Agent", "Kotatsu-Undo/${BuildConfig.VERSION_NAME}")
+			.build()
+		val response = okHttp.newCall(request).await()
+		val body = response.body?.string().orEmpty()
+		if (!response.isSuccessful) {
+			val message = runCatching {
+				org.json.JSONObject(body).optString("message")
+			}.getOrNull().orEmpty()
+			throw IllegalStateException(
+				if (message.isNotBlank()) "GitHub releases request failed (${response.code}): $message" else "GitHub releases request failed (${response.code})",
+			)
+		}
+		val jsonArray = org.json.JSONArray(body)
 		return jsonArray.mapJSONNotNull { json ->
 			val asset = json.optJSONArray("assets")?.find { jo ->
 				jo.optString("content_type") == CONTENT_TYPE_APK
@@ -63,7 +75,7 @@ class AppUpdateRepository @Inject constructor(
 				name = json.getString("name").removePrefix("v"),
 				apkSize = asset.getLong("size"),
 				apkUrl = asset.getString("browser_download_url"),
-				description = json.getString("body"),
+				description = json.optString("body"),
 			)
 		}
 	}

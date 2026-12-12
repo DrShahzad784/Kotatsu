@@ -17,15 +17,21 @@ class ChangelogViewModel @Inject constructor(
 
 	init {
 		launchLoadingJob(Dispatchers.Default) {
-			val versions = appUpdateRepository.getAvailableVersions()
-			val stringJoiner = StringUtil.StringJoiner("\n\n\n")
-			for (version in versions) {
-				stringJoiner.add("# ")
-					.append(version.name)
-					.append("\n\n")
-					.append(version.description)
+			runCatching {
+				val versions = appUpdateRepository.getAvailableVersions()
+				val stringJoiner = StringUtil.StringJoiner("\n\n\n")
+				for (version in versions) {
+					stringJoiner.add("# ")
+						.append(version.name)
+						.append("\n\n")
+						.append(version.description)
+				}
+				stringJoiner.complete()
+			}.onSuccess {
+				changelog.value = it
+			}.onFailure { e ->
+				changelog.value = e.message ?: "Failed to load changelog."
 			}
-			changelog.value = stringJoiner.complete()
 		}
 	}
 }
