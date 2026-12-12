@@ -71,19 +71,27 @@ Then build:
 ## Publishing a release
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle`.
-2. Optionally add release notes as `docs/release-notes/<tag>.md`.
-3. Commit and push `devel`.
-4. Create and push a tag:
+2. If parser dependency changed, use a **full 40-char commit hash** from
+   `kotatsu-parsers-redo` `master` (JitPack), not a short hash.
+3. Add release notes as `docs/release-notes/<tag>.md` (used as GitHub release body and in-app changelog).
+4. Commit and push `devel`.
+5. Create and push a tag:
 
    ```bash
-   git tag v9.4.5-fork
-   git push origin v9.4.5-fork
+   git tag v9.4.9-fork
+   git push origin v9.4.9-fork
    ```
 
 The **Release** workflow builds all ABI APKs, signs them with the release key,
 generates `SHA256SUMS.txt`, and creates or updates the GitHub release for that tag.
 If `docs/release-notes/<tag>.md` exists it is used as the release body; otherwise
 GitHub generates the notes.
+
+### CI/resource notes (important)
+- Preferred method: **GitHub Actions release workflow** (saves local low-resource machine).
+- Workflow uses low-resource Gradle flags (`--max-workers=2`, capped JVM memory). Keep this.
+- If a CI build fails after parser updates, check for new parser API enums/usages (e.g. `ContentType` additions) and keep `when(...)` exhaustive or add a safe `else` fallback where appropriate.
+- Do not commit signing files (`keystore.properties`, `.signing/`, `*.jks`).
 
 ## Signature changes and existing users
 

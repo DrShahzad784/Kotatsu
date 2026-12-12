@@ -35,6 +35,10 @@ This build exposes only the sources listed in
 [docs/ALLOWED_SOURCES.md](docs/ALLOWED_SOURCES.md). That document also explains how to add a new source.
 Sources that are not on the list are intentionally hidden and cannot be used by the app.
 
+### Updates
+
+This fork checks for updates from GitHub Releases (`DrShahzad784/Kotatsu`). Release notes published on GitHub are also shown in the app's changelog/about update flow.
+
 ### In-App Screenshots
 
 <div align="center">

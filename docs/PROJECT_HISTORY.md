@@ -435,7 +435,7 @@ memory.
 | `.github/workflows/release.yml` | Tag-driven signed release pipeline |
 | `keystore.properties.example` | Local signing configuration template |
 | `app/build.gradle` | Version, signing config, ABI splits |
-| `gradle/libs.versions.toml` | Parser version (`parsers = "ca36b52d…"`) |
+| `gradle/libs.versions.toml` | Parser version (use full 40-char JitPack commit hash) |
 
 ## Handoff checklist for future sessions
 
@@ -448,6 +448,23 @@ memory.
 - [ ] Push a new `vX.Y.Z-fork` tag to publish through GitHub Actions.
 - [ ] Update the release-history table and this file after the release.
 
+
+## Latest release
+
+- Version: `9.4.9` (versionCode `1040`)
+- Tag: `v9.4.9-fork`
+- App commit: `7550307c3` (plus docs follow-up)
+- Parser commit (`kotatsu-parsers-redo`): `0719120c5628fbdefcace4af5b51cad825470879`
+- Published release: <https://github.com/DrShahzad784/Kotatsu/releases/tag/v9.4.9-fork>
+
+## 2026-12-12 session notes (Mangatop + CI reliability)
+
+- Added **Mangatop** (`MANGATOP`, mangatop.org) to `docs/ALLOWED_SOURCES.md` and `AllowedSources.kt`.
+- Parser fix in `kotatsu-parsers-redo` (separate branch then merged to master): domain `mangatop.org`, removed `@Broken`, set `ContentType.MANGA`, fixed Madara paths (`listUrl="series/"`, `tagPrefix="comic-genre/"`, genre filter supports `comic-genre`/`manhua-genre`).
+- Enabled in-app update checks for this fork by setting `github_updates_repo=DrShahzad784/Kotatsu` and allowing release builds in `AppValidator`.
+- CI is the preferred build method (low local resources). Releases v9.4.3-v9.4.8 were published by GitHub Actions; v9.4.9 was fixed and published by GitHub Actions after a compile issue.
+- CI failure root cause (v9.4.9 first runs): parser API added `ContentType.BOOK`; `MangaSource.kt` had exhaustive `when` without fallback. Fixed by mapping `BOOK` and adding a safe `else`.
+- Future rule: when bumping parsers use full 40-char commit hash, run a quick compile (`:app:compileReleaseKotlin` locally or rely on CI) before tagging, and keep enum `when` mappings resilient.
 ## Change log of major commits
 
 | Commit | Description |
