@@ -53,9 +53,10 @@ The 32 names below are the requested list, in the original order, plus Lua Comic
 | 15 | MangaKatana | `MANGAKATANA` | |
 | 16 | Manganato | `MANGANATO` | |
 | 17 | Mangataro | `MANGATARO` | |
-| 18 | ManhuaTop | `TOPMANHUA` | |
-| 19 | ManhwaTop | `MANHWATOP` | |
-| 20 | Read Comics online | `READCOMICONLINE`, `READCOMICSONLINE` | Both the .li and .ru parsers |
+| 18 | Mangatop | `MANGATOP` | mangatop.org |
+| 19 | ManhuaTop | `TOPMANHUA` | |
+| 20 | ManhwaTop | `MANHWATOP` | |
+| 21 | Read Comics online | `READCOMICONLINE`, `READCOMICSONLINE` | Both the .li and .ru parsers |
 | 21 | Top Manhua | `TOPMANHUA` | Same parser as ManhuaTop — one key, not two |
 | 22 | Weeb Central | `WEEBCENTRAL` | |
 | 23 | Digital Comic Museum | — | **Unavailable**: no parser exists in the library |
@@ -69,7 +70,7 @@ The 32 names below are the requested list, in the original order, plus Lua Comic
 | 31 | Mist Scans | `MISTSCANS` | mistscans.org; added later on request. The site answers with a Cloudflare challenge, so it has to be cleared once through the app's captcha screen before the source can load. Some chapters are coin-locked and are not listed |
 | 32 | Toonkotsu | `TOONKOTSU` | toonkotsu.com; added later on request. The site answers with a Cloudflare challenge, so it has to be cleared once through the app's captcha screen before the source can load |
 
-Total: **29 parser keys** are enabled (32 names, minus 4 unavailable and 1 duplicate,
+Total: **30 parser keys** are enabled (33 names, minus 4 unavailable and 1 duplicate,
 plus the extra Hive and Read Comics variants chosen explicitly).
 
 ## Where the filter is applied

@@ -31,6 +31,7 @@ object AllowedSources {
 		"MANGAKIO",
 		"MANGANATO",
 		"MANGATARO",
+		"MANGATOP",
 		"MANHWA18",
 		"MANHWATOP",
 		"MISTSCANS",

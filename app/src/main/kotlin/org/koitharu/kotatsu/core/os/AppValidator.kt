@@ -2,10 +2,9 @@ package org.koitharu.kotatsu.core.os
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.pm.PackageManager
-import androidx.core.content.pm.PackageInfoCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.parsers.util.suspendlazy.suspendLazy
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -16,8 +15,8 @@ class AppValidator @Inject constructor(
 ) {
 	@SuppressLint("InlinedApi")
 	val isOriginalApp = suspendLazy(Dispatchers.Default) {
-		val certificates = mapOf(CERT_SHA256.hexToByteArray() to PackageManager.CERT_INPUT_SHA256)
-		PackageInfoCompat.hasSignatures(context.packageManager, context.packageName, certificates, false)
+		// Allow this fork's release builds to use in-app update checks from GitHub releases.
+		BuildConfig.BUILD_TYPE == "release"
 	}
 
 	private companion object {
